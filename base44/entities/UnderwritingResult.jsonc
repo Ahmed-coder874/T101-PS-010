@@ -1,0 +1,133 @@
+{
+  "name": "UnderwritingResult",
+  "type": "object",
+  "properties": {
+    "proposal_id": {
+      "type": "string"
+    },
+    "proposal_number": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "decided_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "ACCEPT",
+        "ACCEPT_WITH_LOADING",
+        "POSTPONE",
+        "DECLINE"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "red"
+      ]
+    },
+    "entry_age": {
+      "type": "number"
+    },
+    "rating_age": {
+      "type": "number"
+    },
+    "base_premium": {
+      "type": "number"
+    },
+    "large_sa_discount": {
+      "type": "number"
+    },
+    "percentage_loading": {
+      "type": "number"
+    },
+    "loading_amount": {
+      "type": "number"
+    },
+    "occupation_loading": {
+      "type": "number"
+    },
+    "annual_premium": {
+      "type": "number"
+    },
+    "frequency_factor": {
+      "type": "number"
+    },
+    "instalment_premium": {
+      "type": "number"
+    },
+    "gst_rate": {
+      "type": "number"
+    },
+    "gst_amount": {
+      "type": "number"
+    },
+    "instalment_total": {
+      "type": "number"
+    },
+    "postpone_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "proposal_number",
+    "decided_on",
+    "decision"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

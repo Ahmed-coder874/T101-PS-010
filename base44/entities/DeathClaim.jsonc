@@ -1,0 +1,112 @@
+{
+  "name": "DeathClaim",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_number": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "death_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cause": {
+      "type": "string",
+      "enum": [
+        "ACCIDENT",
+        "NATURAL",
+        "SUICIDE"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "red"
+      ]
+    },
+    "status_at_death": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "ADMITTED",
+        "REJECTED"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ]
+    },
+    "rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sum_assured": {
+      "type": "number"
+    },
+    "premium_deduction": {
+      "type": "number"
+    },
+    "net_settlement": {
+      "type": "number"
+    },
+    "remarks": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_id",
+    "policy_number",
+    "death_date",
+    "cause",
+    "decision"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

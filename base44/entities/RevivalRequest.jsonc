@@ -1,0 +1,113 @@
+{
+  "name": "RevivalRequest",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_number": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "lapse_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "outstanding_instalments": {
+      "type": "number"
+    },
+    "arrears": {
+      "type": "number"
+    },
+    "gst_amount": {
+      "type": "number"
+    },
+    "interest": {
+      "type": "number"
+    },
+    "total_amount": {
+      "type": "number"
+    },
+    "medical_required": {
+      "type": "boolean"
+    },
+    "medical_adverse": {
+      "type": "boolean"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "APPROVED",
+        "DECLINED"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remarks": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_id",
+    "policy_number",
+    "request_date",
+    "decision"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

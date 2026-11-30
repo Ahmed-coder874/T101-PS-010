@@ -1,0 +1,189 @@
+{
+  "name": "Policy",
+  "type": "object",
+  "properties": {
+    "policy_number": {
+      "type": "string"
+    },
+    "proposal_id": {
+      "type": "string"
+    },
+    "proposal_number": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "TERM",
+        "ENDOWMENT"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "sum_assured": {
+      "type": "number"
+    },
+    "policy_term": {
+      "type": "number"
+    },
+    "premium_frequency": {
+      "type": "string",
+      "enum": [
+        "YEARLY",
+        "HALF_YEARLY",
+        "MONTHLY"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink"
+      ]
+    },
+    "annual_premium": {
+      "type": "number"
+    },
+    "instalment_premium": {
+      "type": "number"
+    },
+    "gst_rate": {
+      "type": "number"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "maturity_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "maturity_amount": {
+      "type": "number"
+    },
+    "total_instalments": {
+      "type": "number"
+    },
+    "instalments_paid": {
+      "type": "number"
+    },
+    "next_due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "first_unpaid_due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "paid_up_sum_assured": {
+      "type": "number"
+    },
+    "rating_age": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ISSUED",
+        "IN_GRACE",
+        "LAPSED",
+        "PAID_UP",
+        "REVIVED",
+        "SURRENDERED",
+        "CLAIMED",
+        "MATURED"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "red",
+        "gray",
+        "purple",
+        "pink",
+        "gray",
+        "green"
+      ]
+    },
+    "lapse_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_revival_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "surrender_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "claim_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "premiums_paid_total": {
+      "type": "number"
+    },
+    "gst_paid_total": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "policy_number",
+    "applicant_name",
+    "product",
+    "sum_assured",
+    "issue_date",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

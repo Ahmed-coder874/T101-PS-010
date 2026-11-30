@@ -1,0 +1,171 @@
+{
+  "name": "Proposal",
+  "type": "object",
+  "properties": {
+    "proposal_number": {
+      "type": "string"
+    },
+    "proposal_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "MALE",
+        "FEMALE"
+      ],
+      "enumColors": [
+        "blue",
+        "pink"
+      ]
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "annual_income": {
+      "type": "number"
+    },
+    "product": {
+      "type": "string",
+      "enum": [
+        "TERM",
+        "ENDOWMENT"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "sum_assured": {
+      "type": "number"
+    },
+    "policy_term": {
+      "type": "number"
+    },
+    "premium_frequency": {
+      "type": "string",
+      "enum": [
+        "YEARLY",
+        "HALF_YEARLY",
+        "MONTHLY"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink"
+      ]
+    },
+    "smoker": {
+      "type": "boolean"
+    },
+    "bmi": {
+      "type": "number"
+    },
+    "occupation": {
+      "type": "string"
+    },
+    "occupation_class": {
+      "type": "string",
+      "enum": [
+        "1",
+        "2",
+        "3"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "hypertension": {
+      "type": "boolean"
+    },
+    "pending_medical_test": {
+      "type": "boolean"
+    },
+    "medical_completed": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "ACCEPT",
+        "ACCEPT_WITH_LOADING",
+        "POSTPONE",
+        "DECLINE",
+        "ISSUED"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "blue",
+        "yellow",
+        "red",
+        "purple"
+      ],
+      "default": "PENDING"
+    },
+    "remarks": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_number",
+    "proposal_date",
+    "applicant_name",
+    "gender",
+    "date_of_birth",
+    "annual_income",
+    "product",
+    "sum_assured",
+    "policy_term",
+    "premium_frequency"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

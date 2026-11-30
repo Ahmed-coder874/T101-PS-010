@@ -1,0 +1,99 @@
+{
+  "name": "PolicyLedger",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_number": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "posting_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "ISSUE",
+        "PREMIUM",
+        "GRACE_START",
+        "LAPSE",
+        "PAID_UP",
+        "REVIVAL",
+        "SURRENDER",
+        "DEATH_CLAIM",
+        "MATURITY"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "red",
+        "gray",
+        "purple",
+        "pink",
+        "red",
+        "green"
+      ]
+    },
+    "instalment_number": {
+      "type": "number"
+    },
+    "premium": {
+      "type": "number"
+    },
+    "gst": {
+      "type": "number"
+    },
+    "interest": {
+      "type": "number"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "state_after": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_id",
+    "policy_number",
+    "posting_date",
+    "event",
+    "state_after"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

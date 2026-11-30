@@ -1,0 +1,108 @@
+{
+  "name": "SurrenderRequest",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_number": {
+      "type": "string"
+    },
+    "applicant_name": {
+      "type": "string"
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "years_in_force": {
+      "type": "number"
+    },
+    "premiums_paid": {
+      "type": "number"
+    },
+    "eligible_premium": {
+      "type": "number"
+    },
+    "percentage": {
+      "type": "number"
+    },
+    "guaranteed_value": {
+      "type": "number"
+    },
+    "deductions": {
+      "type": "number"
+    },
+    "final_payout": {
+      "type": "number"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "PROCESSED",
+        "REJECTED"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ]
+    },
+    "rule_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remarks": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_id",
+    "policy_number",
+    "request_date",
+    "final_payout",
+    "decision"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
