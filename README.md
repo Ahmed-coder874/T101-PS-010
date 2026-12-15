@@ -36,7 +36,7 @@ base44 dev        # local backend + app together
 ```bash
 npm test
 # equivalent, without npm:
-node --test tests/
+node --test tests/rules.test.js
 ```
 
 The suite (`tests/rules.test.js`) runs on Node's built-in test runner with no
