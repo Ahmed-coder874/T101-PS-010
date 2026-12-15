@@ -1,0 +1,1655 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 827
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 30 Tf
+34.5 TL
+0 g
+48. 671.8899999999999864 Td
+(PolicyFlow) Tj
+ET
+BT
+/F1 18 Tf
+20.6999999999999993 TL
+0 g
+48. 639.8899999999999864 Td
+(Design Document) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+48. 607.8899999999999864 Td
+(Life Policy Issuance, Premium Loading and Lapse-Revival Engine) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+48. 579.8899999999999864 Td
+(Project reference: T101-PS-010) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+48. 561.8899999999999864 Td
+(Team T101 - Sheik Ahmed, Shinde Madhav Shivaji Rao) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+48. 543.8899999999999864 Td
+(Version 1.0) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+48. 24. Td
+(PolicyFlow - Design Document \(T101-PS-010\)) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+487.2799999999999727 24. Td
+(Page 1 of 4) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 7357
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 793.8899999999999864 Td
+(1. Introduction and scope) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 771.8899999999999864 Td
+(PolicyFlow is a life-insurance policy administration system covering the full policy lifecycle: proposal capture,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 757.8899999999999864 Td
+(underwriting, issuance, premium collection, the policy ledger, lapse and revival, surrender, death claims and) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 743.8899999999999864 Td
+(reporting. It implements business rules BR-01 to BR-35 of the PS-010 brief.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 723.8899999999999864 Td
+(The system is delivered as a single Base44 application \(TanStack Start, React 19, server-rendered on Cloudflare) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 709.8899999999999864 Td
+(Workers\). Insurance mathematics lives in a pure, framework-free rules engine so it can be tested and reasoned) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 695.8899999999999864 Td
+(about independently of the user interface.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 675.8899999999999864 Td
+(2. Architecture) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 653.8899999999999864 Td
+(The presentation layer is a React 19 application with file-based routing. Server functions run the business logic) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 639.8899999999999864 Td
+(and read and write the database; the client never computes premiums or underwriting decisions.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 619.8899999999999864 Td
+(Persistence is provided by the Base44 entity store with per-entity row-level security, so every record is scoped to) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 605.8899999999999864 Td
+(its owner.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 585.8899999999999864 Td
+(The rules engine in src/lib/insurance-rules.js exposes pure functions: underwrite, premiumBreakdown,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 571.8899999999999864 Td
+(evaluatePolicy, revivalQuote, surrenderQuote and deathClaimQuote. Because it has no imports and no) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 557.8899999999999864 Td
+(input/output, the same functions run inside a server function, inside the test suite, or inside a future batch) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 543.8899999999999864 Td
+(process.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 523.8899999999999864 Td
+(3. Data model) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 501.8899999999999864 Td
+(Proposal holds applicant and risk details and is created in PENDING status. UnderwritingResult records a) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 487.8899999999999864 Td
+(decision, its rule IDs and the premium breakdown. Policy is the issued contract and carries its lifecycle status.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 473.8899999999999864 Td
+(PolicyLedger is an append-only journal of every financial and state event.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 453.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 453.8899999999999864 Td
+(Proposal, UnderwritingResult: proposal capture and the underwriting decision.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 437.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 437.8899999999999864 Td
+(Policy: the issued contract, its status and its monetary terms.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 421.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 421.8899999999999864 Td
+(PolicyLedger: append-only journal of ISSUE, PREMIUM, GRACE_START, LAPSE, PAID_UP, REVIVAL,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 407.8899999999999864 Td
+(SURRENDER, DEATH_CLAIM and MATURITY events.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 391.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 391.8899999999999864 Td
+(PremiumPayment, RevivalRequest, SurrenderRequest, DeathClaim: servicing transactions.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 375.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 375.8899999999999864 Td
+(BusinessProfile, User: operator profile and access.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 359.8899999999999864 Td
+(4. Underwriting \(BR-01 to BR-18\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 337.8899999999999864 Td
+(Underwriting is a single deterministic pass over the proposal. Eligibility limits are checked first and produce a) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 323.8899999999999864 Td
+(DECLINE with the failing rule IDs. Loadings are then computed and, where a rule postpones or caps the risk, the) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 309.8899999999999864 Td
+(decision reflects that.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 289.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 289.8899999999999864 Td
+(Entry age 18 to 60, term 10 to 40 years, entry age plus term not above 75 \(BR-01 to BR-05\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 273.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 273.8899999999999864 Td
+(Sum assured at least 5,00,000 and not more than 20 times annual income \(BR-06, BR-07\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 257.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 257.8899999999999864 Td
+(Female rating age is entry age minus 3, floored at 18 \(BR-08\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 241.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 241.8899999999999864 Td
+(Loadings: smoker 50%; BMI 30 to 35 adds 25%; BMI above 35 adds 75%; hypertension 25% \(BR-10 to) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 227.8899999999999864 Td
+(BR-13\). Occupation class 2 adds 2 per mille of sum assured, class 3 adds 5 per mille \(BR-14, BR-15\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 211.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 211.8899999999999864 Td
+(Percentage loading above 150% is declined; exactly 150% is accepted with loading \(BR-16\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 195.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 195.8899999999999864 Td
+(A pending medical test postpones the proposal for 90 days \(BR-17\). Sum assured above 50 lakh requires) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 181.8899999999999864 Td
+(completed medicals, otherwise the proposal is postponed \(BR-18\).) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 165.8899999999999864 Td
+(5. Premium and GST \(BR-19 to BR-22\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 143.8899999999999864 Td
+(Base premium is the sum assured multiplied by the product and age-band rate per mille. A 5% discount applies) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 129.8899999999999864 Td
+(at 1 crore sum assured and above, before loadings \(BR-19\). Loadings are then added, and the annual premium) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 115.8899999999999864 Td
+(is converted to an instalment using the frequency factor \(BR-20\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 95.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 95.8899999999999864 Td
+(Frequency factors: yearly 1.0, half-yearly 0.51, monthly 0.0875 \(BR-20\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 79.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 79.8899999999999864 Td
+(GST is 18% on every term-plan instalment \(BR-21\), and 4.5% in the first policy year and 2.25% on renewal for) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 65.8899999999999864 Td
+(endowment plans \(BR-22\).) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+48. 24. Td
+(PolicyFlow - Design Document \(T101-PS-010\)) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+487.2799999999999727 24. Td
+(Page 2 of 4) Tj
+ET
+endstream
+endobj
+7 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 6508
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 793.8899999999999864 Td
+(6. Policy lifecycle \(BR-23 to BR-26\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 771.8899999999999864 Td
+(A single function, evaluatePolicy, derives the next state from dates and payments. Grace is 30 days for yearly) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 757.8899999999999864 Td
+(and half-yearly and 15 days for monthly, inclusive of the due date \(BR-23\). A premium unpaid after grace lapses) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 743.8899999999999864 Td
+(the policy the following day \(BR-24\), except an endowment with at least two full years of premiums, which) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 729.8899999999999864 Td
+(becomes paid-up at a pro-rated sum assured \(BR-25, BR-26\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 709.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 709.8899999999999864 Td
+(States: ISSUED, IN_GRACE, LAPSED, PAID_UP, REVIVED, SURRENDERED, CLAIMED, MATURED.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 693.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 693.8899999999999864 Td
+(Paid-up sum assured = sum assured x instalments paid / total instalments payable.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 677.8899999999999864 Td
+(7. Revival \(BR-27, BR-28\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 655.8899999999999864 Td
+(Revival is available within five years of the first unpaid premium. The amount payable is the arrears plus GST at) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 641.8899999999999864 Td
+(the renewal rate plus 9% annual simple interest on the arrears \(BR-27\). A lapse beyond six months requires a) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 627.8899999999999864 Td
+(fresh medical questionnaire \(BR-28\).) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 607.8899999999999864 Td
+(8. Surrender \(BR-29\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 585.8899999999999864 Td
+(Guaranteed surrender value is 0% below three years, 30% for years 3 to 4, 50% for years 5 to 7 and 90% from) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 571.8899999999999864 Td
+(year 8, applied to premiums paid excluding first-year premiums \(BR-29\).) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 551.8899999999999864 Td
+(9. Death claims \(BR-30 to BR-32\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 529.8899999999999864 Td
+(A death during grace is admitted with the unpaid premium deducted \(BR-30\). A death on a lapsed term policy is) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 515.8899999999999864 Td
+(rejected \(BR-31\); a lapsed endowment settles its paid-up value. Suicide within 12 months of issue or revival) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 501.8899999999999864 Td
+(settles 80% of premiums paid and no sum assured \(BR-32\).) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 481.8899999999999864 Td
+(10. Integrity rules \(BR-33 to BR-35\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 459.8899999999999864 Td
+(A proposal can produce exactly one policy \(BR-33\), an instalment already receipted cannot be posted again) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 445.8899999999999864 Td
+(\(BR-34\), and surrendered, claimed or matured policies are not eligible for further settlement \(BR-35\).) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 425.8899999999999864 Td
+(11. Money and rounding) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 403.8899999999999864 Td
+(All monetary figures are computed in integer paise and rounded half-up to two decimals, so premium, GST and) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 389.8899999999999864 Td
+(interest arithmetic is exact and free of floating-point drift. This mirrors a Decimal implementation.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 369.8899999999999864 Td
+(12. Security) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 347.8899999999999864 Td
+(Access is controlled by row-level security on every entity, so records are private to their owner. Secrets are held) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 333.8899999999999864 Td
+(only in the platform dashboard and are never committed.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 313.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 313.8899999999999864 Td
+(The repository excludes .env files, base44/.app.jsonc and generated files.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 297.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 297.8899999999999864 Td
+(Environment templates use placeholders only; no real keys are stored in source.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 281.8899999999999864 Td
+(13. Testing) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 259.8899999999999864 Td
+(The business rules are covered by a dependency-free test suite run on the built-in Node test runner. Because the) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 245.8899999999999864 Td
+(engine has no imports, the suite imports it directly with no build step.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 225.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 225.8899999999999864 Td
+(Run with: npm test \(or: node --test tests/\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 209.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 209.8899999999999864 Td
+(Coverage: entry-age and term limits, sum-assured limits, loadings, the 150% boundary, medical) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 195.8899999999999864 Td
+(postponement, the large-sum-assured discount, frequency factors, GST, grace and lapse, paid-up, revival,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 181.8899999999999864 Td
+(surrender and death claims.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 165.8899999999999864 Td
+(14. Deployment) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 143.8899999999999864 Td
+(The application builds through the Cloudflare Vite plugin and is published from the Base44 builder or with base44) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 129.8899999999999864 Td
+(deploy. Development and production both execute server code in the Cloudflare Workers runtime.) Tj
+ET
+BT
+/F2 14 Tf
+16.0999999999999979 TL
+0 g
+48. 109.8899999999999864 Td
+(Appendix A. Rule book \(BR-01 to BR-35\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 87.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 87.8899999999999864 Td
+(BR-01 - Minimum entry age: Entry age below 18 is declined.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 71.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 71.8899999999999864 Td
+(BR-02 - Maximum entry age: Entry age above 60 is declined.) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+48. 24. Td
+(PolicyFlow - Design Document \(T101-PS-010\)) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+487.2799999999999727 24. Td
+(Page 3 of 4) Tj
+ET
+endstream
+endobj
+9 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 10 0 R
+>>
+endobj
+10 0 obj
+<<
+/Length 7496
+>>
+stream
+0.200025 w
+0 G
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 793.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 793.8899999999999864 Td
+(BR-03 - Minimum policy term: Policy term below 10 years is declined.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 777.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 777.8899999999999864 Td
+(BR-04 - Maximum policy term: Policy term above 40 years is declined.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 761.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 761.8899999999999864 Td
+(BR-05 - Maximum maturity age: Entry age plus term above 75 years is declined.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 745.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 745.8899999999999864 Td
+(BR-06 - Minimum sum assured: Sum assured below Rs 5,00,000 is declined.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 729.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 729.8899999999999864 Td
+(BR-07 - Maximum sum assured: Sum assured above 20 times annual income is declined.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 713.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 713.8899999999999864 Td
+(BR-08 - Female rating age: Female rating age is age minus 3, floored at 18.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 697.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 697.8899999999999864 Td
+(BR-09 - Base premium: Rate is read from the product and age-band rate table.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 681.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 681.8899999999999864 Td
+(BR-10 - Smoker loading: Smoker status adds 50% loading.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 665.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 665.8899999999999864 Td
+(BR-11 - BMI 30 to 35: BMI from 30 to 35 inclusive adds 25% loading.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 649.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 649.8899999999999864 Td
+(BR-12 - BMI above 35: BMI above 35 adds 75% loading.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 633.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 633.8899999999999864 Td
+(BR-13 - Hypertension loading: Hypertension adds 25% loading.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 617.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 617.8899999999999864 Td
+(BR-14 - Occupation class 2: Rs 2 per Rs 1,000 sum assured.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 601.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 601.8899999999999864 Td
+(BR-15 - Occupation class 3: Rs 5 per Rs 1,000 sum assured.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 585.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 585.8899999999999864 Td
+(BR-16 - Maximum loading: Percentage loading above 150% is declined; exactly 150% is accepted with) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 571.8899999999999864 Td
+(loading.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 555.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 555.8899999999999864 Td
+(BR-17 - Pending medical test: Proposal is postponed for 90 days.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 539.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 539.8899999999999864 Td
+(BR-18 - Large sum assured medicals: Sum assured above Rs 50 lakh requires completed medicals, otherwise) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 525.8899999999999864 Td
+(postponed.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 509.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 509.8899999999999864 Td
+(BR-19 - Large sum assured discount: 5% discount on base premium at Rs 1 crore or above, applied before) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 495.8899999999999864 Td
+(loadings.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 479.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 479.8899999999999864 Td
+(BR-20 - Frequency factors: Yearly 1.0, half-yearly 0.51, monthly 0.0875.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 463.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 463.8899999999999864 Td
+(BR-21 - GST on term plans: 18% GST on every instalment.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 447.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 447.8899999999999864 Td
+(BR-22 - GST on endowment plans: 4.5% in the first policy year, 2.25% on renewal.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 431.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 431.8899999999999864 Td
+(BR-23 - Grace periods: Yearly and half-yearly 30 days, monthly 15 days, inclusive of the due date.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 415.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 415.8899999999999864 Td
+(BR-24 - Lapse: A premium unpaid after the grace period lapses the policy on the following day.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 399.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 399.8899999999999864 Td
+(BR-25 - Paid-up eligibility: Endowment policies with at least two full years of premiums become paid-up;) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 385.8899999999999864 Td
+(others lapse.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 369.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 369.8899999999999864 Td
+(BR-26 - Paid-up sum assured: Sum assured  instalments paid  total instalments payable.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 353.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 353.8899999999999864 Td
+(BR-27 - Revival window and interest: Revival within 5 years of the first unpaid premium, with 9% annual) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 339.8899999999999864 Td
+(simple interest on arrears.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 323.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 323.8899999999999864 Td
+(BR-28 - Revival medicals: A lapse beyond six months requires a fresh medical questionnaire.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 307.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 307.8899999999999864 Td
+(BR-29 - Guaranteed surrender value: Below 3 years 0%, years 3 to 4 30%, years 5 to 7 50%, year 8 onwards) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 293.8899999999999864 Td
+(90%.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 277.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 277.8899999999999864 Td
+(BR-30 - Death during grace: Eligible claim is admitted with the unpaid premium deducted.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 261.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 261.8899999999999864 Td
+(BR-31 - Lapsed term claim: Death claim on a lapsed term policy is rejected.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 245.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 245.8899999999999864 Td
+(BR-32 - Suicide exclusion: Suicide within 12 months of issue or revival settles 80% of premiums paid, with no) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 231.8899999999999864 Td
+(sum assured.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 215.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 215.8899999999999864 Td
+(BR-33 - Duplicate issuance: A proposal can produce exactly one policy.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 199.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 199.8899999999999864 Td
+(BR-34 - Duplicate posting: An instalment already receipted cannot be posted again.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+48. 183.8899999999999864 Td
+(-) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+62. 183.8899999999999864 Td
+(BR-35 - State eligibility: Surrendered, claimed or matured policies are not eligible for further settlement.) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+48. 24. Td
+(PolicyFlow - Design Document \(T101-PS-010\)) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0 g
+487.2799999999999727 24. Td
+(Page 4 of 4) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R 9 0 R ]
+/Count 4
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+21 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+23 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+24 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 11 0 R
+/F2 12 0 R
+/F3 13 0 R
+/F4 14 0 R
+/F5 15 0 R
+/F6 16 0 R
+/F7 17 0 R
+/F8 18 0 R
+/F9 19 0 R
+/F10 20 0 R
+/F11 21 0 R
+/F12 22 0 R
+/F13 23 0 R
+/F14 24 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+25 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261215124359-00'00')
+>>
+endobj
+26 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000022960 00000 n 
+0000024800 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000001030 00000 n 
+0000001167 00000 n 
+0000008576 00000 n 
+0000008713 00000 n 
+0000015273 00000 n 
+0000015411 00000 n 
+0000023035 00000 n 
+0000023161 00000 n 
+0000023292 00000 n 
+0000023426 00000 n 
+0000023564 00000 n 
+0000023688 00000 n 
+0000023817 00000 n 
+0000023949 00000 n 
+0000024085 00000 n 
+0000024213 00000 n 
+0000024340 00000 n 
+0000024469 00000 n 
+0000024602 00000 n 
+0000024704 00000 n 
+0000025053 00000 n 
+0000025139 00000 n 
+trailer
+<<
+/Size 27
+/Root 26 0 R
+/Info 25 0 R
+/ID [ <5C086BF26002177DFFF80F26EFE0E500> <5C086BF26002177DFFF80F26EFE0E500> ]
+>>
+startxref
+25243
+%%EOF

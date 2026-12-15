@@ -9,16 +9,57 @@ and reporting.
 > Project reference: T101-PS-010
 > Live app: https://massive-smart-policy-flow.base44.app
 
+## Submission artifacts
+
+| Artifact | Location |
+| --- | --- |
+| Design document (PDF) | [`docs/Design_Document.pdf`](docs/Design_Document.pdf) |
+| Decision log | [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) |
+| Test suite | [`tests/`](tests/) — run with `npm test` |
+| Demo video (5 minutes) | **[PASTE DEMO VIDEO LINK HERE]** |
+
+> Replace the demo-video placeholder above with a shareable link (view access
+> for anyone with the link) before submitting.
+
+## Quick start
+
+```bash
+npm ci            # install dependencies
+npm test          # run the business-rule test suite
+base44 login      # one-time per machine
+base44 link       # one-time per clone
+base44 dev        # local backend + app together
+```
+
+## Testing
+
+```bash
+npm test
+# equivalent, without npm:
+node --test tests/
+```
+
+The suite (`tests/rules.test.js`) runs on Node's built-in test runner with no
+extra dependencies and checks every rule in the rule book (BR-01 … BR-35):
+entry-age and term limits, sum-assured limits, female rating age, the
+smoker/BMI/hypertension/occupation loadings, the 150% maximum-loading
+boundary, medical postponement (90 days and the large-sum-assured rule), the
+large-sum-assured discount, premium-frequency factors, GST for term and
+endowment plans, grace and lapse, paid-up conversion, revival (interest,
+window and medicals), surrender values and death-claim adjudication.
+
 ## Architecture note
 
-This repository contains the Base44 web application only. All insurance
-business rules (underwriting, premium and GST, grace, lapse, paid-up,
-revival, surrender, death-claim) run as server functions inside this app,
-with money computed in paise to avoid rounding drift.
+This repository contains the Base44 web application. All insurance business
+rules (underwriting, premium and GST, grace, lapse, paid-up, revival,
+surrender, death-claim) are implemented as pure, framework-free functions in
+[`src/lib/insurance-rules.js`](src/lib/insurance-rules.js) and called from the
+server functions in `src/lib/`. Money is computed in integer paise and rounded
+half-up to two decimals, so the arithmetic is exact and matches a
+Decimal-based implementation.
 
-There is **no Python FastAPI backend and no standalone CSV engine** in this
-repository. If you add one, place it under `backend/` and call it from the
-server functions in `src/lib/`.
+Because the rules engine is a dependency-free ES module, it is unit-tested
+directly by the Node test runner without any build step.
 
 ## Tech stack
 
@@ -32,9 +73,11 @@ server functions in `src/lib/`.
 | --- | --- |
 | `src/routes/` | Pages (file-based routing) |
 | `src/components/` | UI — shadcn primitives in `ui/`, feature components grouped by area |
-| `src/lib/` | Client and server code (`*.server.js` is server-only) |
+| `src/lib/` | Client and server code (`*.server.js` is server-only); `insurance-rules.js` is the rules engine |
 | `base44/entities/` | Database schemas (JSON) with row-level security |
 | `base44/config.jsonc` | App configuration |
+| `docs/` | Design document (PDF) and decision log |
+| `tests/` | Business-rule test suite |
 
 ## Entities
 
